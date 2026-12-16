@@ -1,0 +1,22 @@
+body {
+  background-color: #f4f6f9;
+}
+
+small {
+  display: block;
+}
+
+.contador {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.card-concluida {
+  border: 2px solid #198754;
+}
+
+.card-concluida .texto-atividade {
+  text-decoration: line-through;
+  color: #6c757d;
+}
