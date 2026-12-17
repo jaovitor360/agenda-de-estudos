@@ -230,3 +230,4 @@ document.querySelector("#btnConfirmarExcluir").addEventListener("click", confirm
 // ===== BUSCA E FILTRO =====
 inputBusca.addEventListener("input", renderizarAtividades);
 filtroPrioridade.addEventListener("change", renderizarAtividades);
+renderizarAtividades();
