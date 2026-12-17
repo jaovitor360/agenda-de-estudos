@@ -200,3 +200,33 @@ function cadastrarAtividade(evento) {
 }
 
 form.addEventListener("submit", cadastrarAtividade);
+// ===== CONCLUIR E EXCLUIR =====
+const modalExcluir = new bootstrap.Modal(document.querySelector("#modalExcluir"));
+
+function concluirAtividade(id) {
+  const item = atividades.find(function (a) { return a.id === id; });
+  item.concluida = !item.concluida;
+  renderizarAtividades();
+}
+
+function abrirModalExcluir(id) {
+  const item = atividades.find(function (a) { return a.id === id; });
+  idParaExcluir = id;
+  document.querySelector("#nomeExcluir").textContent = item.atividade;
+  modalExcluir.show();
+}
+
+function confirmarExclusao() {
+  const indice = atividades.findIndex(function (a) { return a.id === idParaExcluir; });
+  if (indice !== -1) {
+    atividades.splice(indice, 1);
+  }
+  modalExcluir.hide();
+  renderizarAtividades();
+}
+
+document.querySelector("#btnConfirmarExcluir").addEventListener("click", confirmarExclusao);
+
+// ===== BUSCA E FILTRO =====
+inputBusca.addEventListener("input", renderizarAtividades);
+filtroPrioridade.addEventListener("change", renderizarAtividades);
