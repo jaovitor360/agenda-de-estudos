@@ -111,3 +111,92 @@ function atualizarContadores() {
   document.querySelector("#contConcluidas").textContent = concluidas;
   document.querySelector("#contPendentes").textContent = total - concluidas;
 }
+// ===== FORMULÁRIO =====
+const form = document.querySelector("#formAtividade");
+const inputDisciplina = document.querySelector("#disciplina");
+const inputAtividade = document.querySelector("#atividade");
+const inputData = document.querySelector("#data");
+const inputPrioridade = document.querySelector("#prioridade");
+
+function limparErros() {
+  document.querySelector("#erroDisciplina").textContent = "";
+  document.querySelector("#erroAtividade").textContent = "";
+  document.querySelector("#erroData").textContent = "";
+  document.querySelector("#erroPrioridade").textContent = "";
+}
+
+function validarFormulario() {
+  limparErros();
+  let valido = true;
+  const disciplina = inputDisciplina.value.trim();
+  const atividade = inputAtividade.value.trim();
+
+  if (disciplina === "") {
+    document.querySelector("#erroDisciplina").textContent = "Informe a disciplina.";
+    valido = false;
+  } else if (disciplina.length < 3) {
+    document.querySelector("#erroDisciplina").textContent = "Mínimo de 3 caracteres.";
+    valido = false;
+  }
+
+  if (atividade === "") {
+    document.querySelector("#erroAtividade").textContent = "Informe a atividade.";
+    valido = false;
+  } else if (atividade.length < 3) {
+    document.querySelector("#erroAtividade").textContent = "Mínimo de 3 caracteres.";
+    valido = false;
+  }
+
+  if (inputData.value === "") {
+    document.querySelector("#erroData").textContent = "Informe a data de entrega.";
+    valido = false;
+  }
+
+  if (inputPrioridade.value === "") {
+    document.querySelector("#erroPrioridade").textContent = "Selecione a prioridade.";
+    valido = false;
+  }
+
+  return valido;
+}
+
+function mostrarAlerta(mensagem) {
+  const area = document.querySelector("#alerta");
+  area.innerHTML = "";
+
+  const alerta = document.createElement("div");
+  alerta.className = "alert alert-success alert-dismissible fade show";
+  alerta.textContent = mensagem;
+
+  const fechar = document.createElement("button");
+  fechar.type = "button";
+  fechar.className = "btn-close";
+  fechar.setAttribute("data-bs-dismiss", "alert");
+
+  alerta.appendChild(fechar);
+  area.appendChild(alerta);
+
+  setTimeout(function () { alerta.remove(); }, 3000);
+}
+
+function cadastrarAtividade(evento) {
+  evento.preventDefault();
+  if (!validarFormulario()) return;
+
+  const nova = {
+    id: proximoId,
+    disciplina: inputDisciplina.value.trim(),
+    atividade: inputAtividade.value.trim(),
+    data: inputData.value,
+    prioridade: inputPrioridade.value,
+    concluida: false
+  };
+  proximoId++;
+
+  atividades.push(nova);
+  form.reset();
+  renderizarAtividades();
+  mostrarAlerta("Atividade cadastrada com sucesso!");
+}
+
+form.addEventListener("submit", cadastrarAtividade);
